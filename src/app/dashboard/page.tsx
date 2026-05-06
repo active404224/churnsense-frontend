@@ -113,7 +113,7 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      {/* Row 1: Churn Trend + Risk Factors */}
+      {/* Row 1 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
           <div className="flex items-center gap-2 mb-4">
@@ -126,7 +126,7 @@ export default function DashboardPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                 <XAxis dataKey="month" tick={{ fontSize: 12, fill: "#9ca3af" }} />
                 <YAxis tick={{ fontSize: 12, fill: "#9ca3af" }} domain={[0, 10]} unit="%" />
-                <RechartsTooltip formatter={(value: number) => [`${value}%`, "Отток"]} />
+                <RechartsTooltip formatter={(value: any) => [`${value}%`, "Отток"]} />
                 <Line type="monotone" dataKey="rate" stroke="#C62828" strokeWidth={2} dot={{ r: 4 }} />
               </LineChart>
             </ResponsiveContainer>
@@ -143,7 +143,7 @@ export default function DashboardPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                 <XAxis type="number" tick={{ fontSize: 12 }} unit="%" />
                 <YAxis dataKey="factor" type="category" tick={{ fontSize: 12 }} width={80} />
-                <RechartsTooltip formatter={(value: number) => [`${value}%`, "Доля"]} />
+                <RechartsTooltip formatter={(value: any) => [`${value}%`, "Доля"]} />
                 <Bar dataKey="value" fill="#1E3A5F" radius={[0, 4, 4, 0]} barSize={20} />
               </BarChart>
             </ResponsiveContainer>
@@ -151,11 +151,11 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Row 2: Risk Histogram */}
+      {/* Row 2: Histogram */}
       <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100 mb-8">
         <div className="flex items-center gap-2 mb-4">
           <h2 className="text-lg font-semibold text-gray-900">Распределение рисков</h2>
-          <HelpBadge term="" explanation="Сколько клиентов в каждом диапазоне вероятности оттока. Кликните на столбец для фильтрации." />
+          <HelpBadge term="" explanation="Сколько клиентов в каждом диапазоне. Кликните для фильтрации." />
         </div>
         <div className="w-full h-[220px]">
           <ResponsiveContainer width="100%" height="100%">
@@ -163,7 +163,7 @@ export default function DashboardPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
               <XAxis dataKey="range" tick={{ fontSize: 12, fill: "#374151" }} />
               <YAxis tick={{ fontSize: 12, fill: "#9ca3af" }} />
-              <RechartsTooltip formatter={(value: number, name: string) => [`${value} клиентов`, name === "count" ? "Вероятность" : name]} />
+              <RechartsTooltip formatter={(value: any) => [`${value} клиентов`, "Кол-во"]} />
               <Bar dataKey="count" barSize={50} radius={[4, 4, 0, 0]} cursor="pointer" onClick={handleHistogramClick}>
                 {riskHistogramData.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.color} />
@@ -189,7 +189,7 @@ export default function DashboardPage() {
                     <Cell key={`cell-${index}`} fill={entry.color} />
                   ))}
                 </Pie>
-                <RechartsTooltip formatter={(value: number, name: string) => [`${value} клиентов`, name]} />
+                <RechartsTooltip formatter={(value: any, name: any) => [`${value} клиентов`, name]} />
                 <Legend />
               </PieChart>
             </ResponsiveContainer>
@@ -206,7 +206,7 @@ export default function DashboardPage() {
               <EmptyState
                 icon="🔍"
                 title="Совпадений не найдено"
-                description="ИИ проанализировал складские остатки и историю покупок. На данный момент подходящих пар «неликвид-клиент» не найдено."
+                description="ИИ проанализировал склад и историю. Подходящих пар не найдено."
                 action={{ label: "Загрузить обновлённый сток", onClick: () => router.push("/dashboard/upload") }}
               />
             ) : (

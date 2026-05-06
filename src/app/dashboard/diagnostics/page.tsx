@@ -95,7 +95,7 @@ export default function DiagnosticsPage() {
               <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
               <XAxis type="number" tick={{ fontSize: 12 }} />
               <YAxis dataKey="reason" type="category" tick={{ fontSize: 13, fill: "#374151" }} width={100} />
-              <Tooltip formatter={(value: number) => [`${value} клиентов`, "Причина"]} />
+              <Tooltip formatter={(value: any) => [`${value} клиентов`, "Причина"]} />
               <Bar dataKey="count" barSize={28} radius={[0, 4, 4, 0]} cursor="pointer" onClick={handleBarClick}>
                 {mockReasons.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={entry.color} />
